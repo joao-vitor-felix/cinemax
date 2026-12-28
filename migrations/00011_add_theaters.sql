@@ -1,0 +1,15 @@
+-- +goose Up
+SELECT 'up SQL query';
+
+CREATE TABLE IF NOT EXISTS theaters (
+	id UUID PRIMARY KEY DEFAULT uuidv7(),
+	name VARCHAR (255) NOT NULL,
+	city VARCHAR(100) NOT NULL,
+	created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+	updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+-- +goose Down
+SELECT 'down SQL query';
+
+DROP TABLE IF EXISTS theaters;
